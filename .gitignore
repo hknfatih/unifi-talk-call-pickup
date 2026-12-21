@@ -1,0 +1,7 @@
+*.zip
+.tools/
+pickup-proposal/
+node_modules/
+*.log
+.env*
+*.pcap*

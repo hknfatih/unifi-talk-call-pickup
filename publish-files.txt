@@ -1,0 +1,17 @@
+.gitignore
+LICENSE
+README.md
+CONTRIBUTING.md
+YAYINLA.cmd
+publish.ps1
+publish-files.txt
+docs/ARCHITECTURE.md
+docs/LAB.md
+docs/TEST-MATRIX.csv
+frontend/index.html
+frontend/switch.js
+test/pickup.test.js
+test/media.test.js
+lab/run.cjs
+lab/smoke.sh
+docs/test-workflow.yml
