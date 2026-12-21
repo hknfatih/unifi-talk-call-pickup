@@ -2,11 +2,11 @@ param([switch]$TestOnly,[switch]$Publish)
 $ErrorActionPreference='Stop'
 Set-Location -LiteralPath $PSScriptRoot
 function Check-Result {
-    if ($LASTEXITCODE -ne 0) { throw "Komut basarisiz ($LASTEXITCODE). Yayin durduruldu." }
+    if ($LASTEXITCODE -ne 0) { throw "Command failed ($LASTEXITCODE). Publication stopped." }
 }
 foreach ($tool in 'git','node') {
     if (!(Get-Command $tool -ErrorAction SilentlyContinue)) {
-        throw "$tool eksik. Git for Windows ve Node.js LTS kurup yeniden deneyin."
+        throw "$tool is missing. Install Git for Windows and Node.js LTS, then try again."
     }
 }
 node --test --test-reporter=spec
@@ -39,7 +39,7 @@ foreach ($file in $files) {
 $extra=git ls-files | Where-Object { $_ -notin $files }
 Check-Result
 if ($extra) { throw "Unexpected tracked files: $extra" }
-if (!$Publish -and (Read-Host 'Herkese acik yayinlamak icin EVET yazin') -cne 'EVET') { exit 0 }
+if (!$Publish -and (Read-Host 'Type YES to publish publicly') -cne 'YES') { exit 0 }
 git add -- $files
 Check-Result
 git diff --cached --quiet
@@ -69,4 +69,4 @@ Check-Result
 $sha=gh.exe api "repos/$repo/commits/main" --jq '.sha'
 Check-Result
 if ($sha -ne (git rev-parse HEAD)) { throw 'Remote verification failed' }
-Write-Host "Yayin dogrulandi: $url"
+Write-Host "Publication verified at $url"

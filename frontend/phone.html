@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team pickup · Desk 102</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#eef3f8;color:#142e43}
+main{max-width:860px;margin:6vh auto;padding:24px;display:grid;grid-template-columns:1fr 365px;gap:46px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.045em;margin:24px 0}
+p,small{color:#486077}small{font-weight:650}a{color:#135585}
+button,input{font:inherit;border:0;border-radius:16px;padding:13px;background:#fff;color:inherit}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #ec9f29}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.5;cursor:default}
+section{border-radius:34px;background:#0d2539;color:white;padding:25px;box-shadow:0 20px 50px #19344a26}
+header,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{color:#bcdaed;font-size:14px}
+#display{display:flex;margin:14px 0 0}
+input{min-width:0;width:100%;font-size:36px;background:transparent;color:white;letter-spacing:.08em}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+section button{background:#203e56;font-size:21px}
+.actions button{font-size:16px;flex:1}
+#call{background:#147849}#pickup{background:#58d4ff;color:#082633}
+#notice{min-height:54px;color:#8ce5ff;display:flex;align-items:center}
+#reset{background:#135585;color:white}#events{min-height:66px}
+@media(max-width:730px){main{grid-template-columns:1fr;margin:0 auto;max-width:425px;gap:16px;padding:16px}h1{font-size:32px;margin:10px 0}#events{min-height:0}section{padding:18px}}
+</style>
+<main>
+<article>
+<small>CALL PICKUP &nbsp; / &nbsp; OFFLINE DEMO</small>
+<h1>Answer a teammate’s desk.</h1>
+<p>Enter <b>101</b> on desk 102. Choose <b>Pick up</b> to answer the waiting caller. <b>Call</b> starts a separate call to the desk.</p>
+<button id="reset">Ring 101 again</button>
+<button id="answer">101 answers</button>
+<p id="events" role="status"></p>
+<a href="index.html">Explore pickup groups</a>
+</article>
+<section aria-label="Desk phone">
+<header><strong>Desk 102</strong><span>Support team</span></header>
+<div id="display"><input id="ext" inputmode="numeric" maxlength="3" aria-label="Extension" placeholder="Extension" autocomplete="off"><button id="erase" aria-label="Backspace">⌫</button></div>
+<div id="notice" role="status"></div>
+<div id="keys"></div>
+<div class="actions"><button id="call">Call</button><button id="pickup" hidden>Pick up</button></div>
+</section>
+</main>
+<script src="switch.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const ext=el('ext')
+let pbx, callId, ringing, connected
+function render(){
+  const target=ext.value==='101'
+  el('pickup').hidden=!(ringing && target)
+  el('call').disabled=connected || ext.value.length!==3
+  el('answer').disabled=!ringing
+  el('notice').textContent=connected?'Connected to 100':target && ringing?'●  101 is ringing':target?'101 is no longer ringing':''
+}
+function reset(){
+  const users=Object.fromEntries(['100','101','102'].map(ext=>[ext,{ext,site:'A',groups:ext==='100'?[]:['support']}]))
+  pbx=new PickupSwitch(users,{enabled:true})
+  callId=pbx.ring('100','101')
+  ringing=true
+  connected=false
+  ext.value=''
+  el('events').textContent='100 is calling 101. Only desk 101 rings.'
+  render()
+}
+for(const digit of ['1','2','3','4','5','6','7','8','9','','0','']){
+  const key=document.createElement(digit?'button':'span')
+  key.textContent=digit
+  if(digit) key.onclick=()=>{ext.value=(ext.value+digit).slice(0,3);render()}
+  el('keys').append(key)
+}
+ext.oninput=()=>{ext.value=ext.value.replace(/\D/g,'').slice(0,3);render()}
+el('erase').onclick=()=>{ext.value=ext.value.slice(0,-1);render()}
+el('answer').onclick=()=>{
+  if(pbx.answer(callId,'101')){
+    ringing=false
+    el('events').textContent='101 answered. The conversation is private.'
+    render()
+  }
+}
+el('call').onclick=()=>{
+  el('events').textContent=ext.value==='101'?'Desk 101 is busy. No pickup occurred.':'This demo only routes calls to 101.'
+}
+el('pickup').onclick=()=>{
+  if(!pbx.dial('102',pbx.code+ext.value))return
+  connected=true
+  ringing=false
+  el('events').textContent='Desk 101 stopped ringing. Desk 102 answered caller 100.'
+  render()
+}
+el('reset').onclick=reset
+reset()
+</script>
+</html>

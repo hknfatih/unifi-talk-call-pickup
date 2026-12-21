@@ -2,7 +2,7 @@
 LICENSE
 README.md
 CONTRIBUTING.md
-YAYINLA.cmd
+PUBLISH.cmd
 publish.ps1
 publish-files.txt
 docs/ARCHITECTURE.md
@@ -15,3 +15,4 @@ test/media.test.js
 lab/run.cjs
 lab/smoke.sh
 docs/test-workflow.yml
+frontend/phone.html

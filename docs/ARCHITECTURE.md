@@ -16,9 +16,9 @@ Reference configuration and code must be verified against actual installed FreeS
 - PickupResult: success | disabled | forbidden | no_eligible_call | already_claimed | conflict; actor/target audit references.
 
 ## Proposed UI integration
-Call Handling → Call Pickup (Anrufübernahme) module:
+Call Handling → Call Pickup module:
 global enable, code config with conflict validation, group CRUD, existing team import as separate pickup membership, optional directed pickup, explicit authorization summaries. Group edit permissions must be restricted to admins. No secret SIP credentials displayed. Concept is not connected to UniFi or FreeSWITCH.
-Phone surface: optional BLF contact action only when eligible ringing status is signaled; dial codes remain the initial interface. BLF support depends on endpoint firmware/provisioning and is not part of MVP.
+Phone interface: after a teammate enters an extension, show **Call** and **Pick up** side by side. Keep the entered digits unchanged. Use authorized ringing notifications to highlight an eligible extension. Clear stale badges on answer, timeout, cancellation or loss of subscription. Never substitute a normal call when pickup fails. An internal feature code may implement the action behind the button. Phone firmware and presence integration require vendor support.
 
 ## Acceptance
 No cross-site or cross-group access; no ongoing call interception; no double pickup. Original target stops ringing promptly; two-way audio and original caller identity preserved. Correct call history, audit attribution, voicemail/queue behavior, existing routing and transfers. Evaluate performance and failure/restart behavior with real lab measurements. Exact Ubiquiti backend schema, phone firmware API and CDR integration are unknown; this is a standalone proposal, not a drop-in patch.
