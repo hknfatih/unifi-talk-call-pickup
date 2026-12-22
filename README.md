@@ -1,6 +1,8 @@
 # Call Pickup for UniFi Talk · independent proposal
 
-**100 calls desk 101. Only 101 rings. A colleague at 102 can answer with one action.** Someone outside the pickup group cannot answer. Once either person answers, the other loses the option.
+**100 calls desk 101. Only 101 rings. A colleague at 102 enters 101 and taps Pick up.** The proposed policy limits pickup to authorized teammates and protects answered calls.
+
+**Android lab result** · [Directed pickup worked over SIP](docs/ANDROID-LAB.md) with FreeSWITCH 1.11.5. The original desk stopped ringing and the switch carried RTP in both directions. Live presence and UniFi device integration remain open.
 
 This community project proposes an integration for Ubiquiti engineering. It contains original lab code and no UniFi software. It makes no assumptions about access to a Talk console, firmware internals or supported feature codes.
 
@@ -20,7 +22,7 @@ For the authorization demo, open [the admin concept](frontend/index.html). Click
 
 - Run `node --test` with Node.js 22+ (no npm dependencies). The policy tests exercise serialized events with synthetic identities, one call per endpoint. The media test sends one synthetic PCMU RTP packet each way over localhost between the selected endpoints. It does not measure audio quality or run through a PBX.
 - Run `node lab/run.cjs` with Docker Desktop in Linux container mode. This pulls a pinned [third-party FreeSWITCH image](https://github.com/PatrickBaus/freeswitch-docker). The temporary container has no external network, ports or host mounts. It tests a fixed pickup key independently of the JavaScript policy. The script prints channel data for local inspection.
-- Keep the [18 acceptance cases](docs/TEST-MATRIX.csv) separate from automated model results. Real SIP registration, audible two-way media, simultaneous SIP answers, Android and UniFi hardware still need validation. See [lab guide](docs/LAB.md).
+- Keep the [18 acceptance cases](docs/TEST-MATRIX.csv) separate from automated model results. Audible two-way speech, simultaneous SIP answers and UniFi hardware still need validation. See the [lab guide](docs/LAB.md).
 
 ## Request for Talk engineering
 

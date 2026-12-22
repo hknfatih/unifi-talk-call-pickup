@@ -1,7 +1,7 @@
 ID,Scenario,Expected,Status,Evidence
 T01,Baseline internal call,Two-way audio and clean hangup,NOT RUN,
 T02,Group pickup from authorized extension,Caller connects to picker and target stops ringing,NOT RUN,
-T03,Directed pickup for specific target,Only selected eligible ringing call connects,NOT RUN,
+T03,Directed pickup for specific target,Only selected eligible ringing call connects,PARTIAL,ANDROID-LAB.md (single target passed. Multiple simultaneous destinations pending)
 T04,Unauthorized user,No call access and target continues ringing,NOT RUN,
 T05,Cross-site attempt,No call access,NOT RUN,
 T06,Concurrent pickup attempts,Exactly one device wins and no caller disconnect,NOT RUN,
