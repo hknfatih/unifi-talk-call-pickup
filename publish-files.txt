@@ -17,3 +17,4 @@ lab/smoke.sh
 docs/test-workflow.yml
 frontend/phone.html
 docs/ANDROID-LAB.md
+docs/TEST-RESULTS.md
